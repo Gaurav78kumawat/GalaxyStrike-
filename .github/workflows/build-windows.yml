@@ -1,0 +1,33 @@
+name: Build GalaxyStrike for Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'GalaxyStrike/**'
+      - '.github/workflows/build-windows.yml'
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgGitCommitId: '2025.01.13'
+      - name: Install Raylib
+        run: vcpkg install raylib:x64-windows
+      - name: Configure
+        run: cmake -S GalaxyStrike -B build -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows
+      - name: Build
+        run: cmake --build build --config Release
+      - name: Package executable
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item build/Release/GalaxyStrike.exe dist/GalaxyStrike.exe
+          Copy-Item "$env:VCPKG_ROOT/installed/x64-windows/bin/*.dll" dist/ -ErrorAction SilentlyContinue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GalaxyStrike-Windows
+          path: dist/*
+          if-no-files-found: error
