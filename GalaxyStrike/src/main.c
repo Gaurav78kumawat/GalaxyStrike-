@@ -74,8 +74,8 @@ static void DrawShip(Vector2 p,float z,Color c){
 }
 static void DrawBackground(float dt){
  DrawRectangleGradientV(0,0,SCREEN_W,SCREEN_H,(Color){5,8,28,255},(Color){16,8,42,255});
- DrawCircleGradient(180,180,250,(Color){35,35,105,65},(Color){5,8,28,0});
- DrawCircleGradient(820,470,300,(Color){75,20,100,45},(Color){5,8,28,0});
+ DrawCircleGradient((Vector2){180,180},250,(Color){35,35,105,65},(Color){5,8,28,0});
+ DrawCircleGradient((Vector2){820,470},300,(Color){75,20,100,45},(Color){5,8,28,0});
  for(int i=0;i<MAX_STARS;i++){stars[i].pos.y+=stars[i].speed*dt;if(stars[i].pos.y>SCREEN_H){stars[i].pos.y=0;stars[i].pos.x=RandF(0,SCREEN_W);}DrawCircleV(stars[i].pos,stars[i].size,(Color){180,210,255,(unsigned char)(stars[i].alpha*255)});}
 }
 static void UpdateParticles(float dt){
